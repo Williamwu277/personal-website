@@ -18,7 +18,7 @@ export default function About() {
     return (
         <div className="my-28 mx-auto flex flex-col flex-wrap gap-3 justify-center items-center max-w-xl w-11/12 mb-20 font-clean">
             <div className="w-11/12 text-sm mb-1">
-                Hi there! I&apos;m William, and this is a short summary of what I&apos;ve been up to:
+                <h2 className="text-base font-medium mb-3">Hi there! I&apos;m William.</h2>
                 <ul className="list-disc w-11/12 text-sm mb-2 mt-2 ml-8 space-y-1">
                     <li>
                         Third year studying Computer Science at <Emphasis href="https://uwaterloo.ca" image={waterlooLogo}>U of Waterloo</Emphasis>
@@ -27,8 +27,8 @@ export default function About() {
                         Incoming Software Engineering Intern at <Emphasis href="https://withpersona.com" image={personaLogo}>Persona</Emphasis> for Winter 2027
                     </li>
                 </ul>
-                Previously:
-                <ul className="list-disc w-11/12 text-sm mb-2 mt-2 ml-8 space-y-1">
+                <h2 className="text-base font-medium mt-5 mb-3">Previously:</h2>
+                <ul className="list-disc w-11/12 text-sm mb-2 ml-8 space-y-1">
                     <li>
                         Software Engineering Intern at <Emphasis href="https://www.roblox.com/Login" image={robloxLogo}>Roblox</Emphasis> on the Creator Trust team
                     </li>
@@ -45,16 +45,16 @@ export default function About() {
                         Avid hackathon participant with 15+ hackathons and 3 wins
                     </li>
                 </ul>
-                Side questing:
-                <ul className="list-disc w-11/12 text-sm mb-2 mt-2 ml-8 space-y-1">
+                <h2 className="text-base font-medium mt-5 mb-3">Side questing:</h2>
+                <ul className="list-disc w-11/12 text-sm mb-2 ml-8 space-y-1">
                     <li>
                         Teamfight Tactics, where I peaked <Emphasis image={grandmasterTft} currentTab>Grandmaster 796 LP</Emphasis>, or rank 420 (top 0.06%), in North America during Set 16
                     </li>
                 </ul>
             </div>
-            <hr className="w-3/4 h-0.25 border-slate-400 mb-1"></hr>
+            <hr className="w-3/4 h-0.25 border-divider mb-1"></hr>
             <Image
-                className="mb-4 max-w-[16rem] w-4/5 border-4 border-white"
+                className="mb-4 max-w-[16rem] w-4/5 h-auto border-2 border-divider"
                 src={profileImage}
                 alt="Photo"
                 width={300}

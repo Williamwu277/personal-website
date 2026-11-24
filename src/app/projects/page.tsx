@@ -136,7 +136,7 @@ const projects = [
 export default function Projects() {
     return (
         <div className="my-28 mx-auto flex flex-col flex-wrap gap-3 justify-center items-center max-w-xl w-11/12 mb-20 font-clean">
-            <div className="grid grid-cols-1 gap-5 w-full grid-rows-[auto] place-items-center mb-4">
+            <div className="grid grid-cols-1 gap-6 w-full grid-rows-[auto] place-items-center mb-4">
                 {
                     projects.map((v, index) => {
                         return (
@@ -153,7 +153,7 @@ export default function Projects() {
                         );
                     })
                 }
-                <div className="flex justify-center items-center max-w-xl w-full p-5 border-[1pt] border-slate-400 border-dashed font-clean">
+                <div className="flex justify-center items-center max-w-xl w-full p-5 border-[1pt] border-divider border-dashed font-clean">
                     <p>See my other projects on <Emphasis href="https://github.com/Williamwu277">GitHub</Emphasis> or <Emphasis href="https://devpost.com/williamwu277">Devpost</Emphasis></p>
                 </div>
             </div>

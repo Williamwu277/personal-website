@@ -3,12 +3,37 @@
 @tailwind utilities;
 
 :root {
-  --background: #0B1A32;
-  --foreground: #ededed;
-  --textlight: #ffffff;
-  --textmedium: #aad6ec;
-  --frontpage: #1A3D74;
-  --bg: #0d1424;
+  color-scheme: dark;
+  --bg-hero: #19365F;
+  --bg-primary: #0F1C30;
+  --bg-surface: #182840;
+  --bg-hover: #253B55;
+  --border: #3B506C;
+  --text-heading: #F0F2F5;
+  --text-primary: #D4D4D8;
+  --text-secondary: #9CA3AF;
+  --accent: #ACD2EA; /* Glacier Blue */
+
+  /* Keep existing component utilities connected to the shared palette. */
+  --frontpage: var(--bg-hero);
+  --background: var(--bg-primary);
+  --surface: var(--bg-surface);
+  --hover: var(--bg-hover);
+  --divider: var(--border);
+  --textlight: var(--text-heading);
+  --foreground: var(--text-primary);
+  --muted: var(--text-secondary);
+}
+
+/* Preserve the homepage's transition fill and footer colours. */
+body:has(.bg-frontpage) {
+  overflow-x: visible;
+  --background: #0F1C30;
+  --foreground: #CDD7E5;
+}
+
+body:has(.bg-frontpage) .navbar-pill {
+  border-color: color-mix(in srgb, var(--textlight) 50%, transparent);
 }
 
 body {
@@ -17,18 +42,77 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-textlight;
+  }
+
+  a {
+    @apply text-foreground transition-colors hover:text-textlight;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    color: var(--background);
+    background: var(--accent);
+  }
+}
+
+/* Keep rendered Markdown on the same palette as the rest of the site. */
+.prose {
+  --tw-prose-invert-body: var(--foreground);
+  --tw-prose-invert-headings: var(--textlight);
+  --tw-prose-invert-lead: var(--foreground);
+  --tw-prose-invert-links: var(--accent);
+  --tw-prose-invert-bold: var(--textlight);
+  --tw-prose-invert-counters: var(--muted);
+  --tw-prose-invert-bullets: var(--muted);
+  --tw-prose-invert-hr: var(--divider);
+  --tw-prose-invert-quotes: var(--foreground);
+  --tw-prose-invert-quote-borders: var(--divider);
+  --tw-prose-invert-captions: var(--muted);
+  --tw-prose-invert-kbd: var(--textlight);
+  --tw-prose-invert-code: var(--foreground);
+  --tw-prose-invert-pre-code: var(--foreground);
+  --tw-prose-invert-pre-bg: var(--surface);
+  --tw-prose-invert-th-borders: var(--divider);
+  --tw-prose-invert-td-borders: var(--divider);
+}
+
+.prose a:hover {
+  color: var(--textlight);
+}
+
+.prose img {
+  border: 1px solid var(--divider);
+}
+
+.blog-post > h1 {
+  margin-bottom: 0.5rem;
+}
+
+.blog-post > h1 + p {
+  margin-top: 0;
+}
+
 .hover-grow {
   @apply transform transition duration-300 ease-in-out hover:scale-105;
 }
 
-.scrollbar-none {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  &::-webkit-scrollbar {
-    display: none;
-  }
+.navbar-pill {
+  background-color: transparent;
+  border-color: var(--divider);
+}
+
+.navbar-link {
+  color: var(--textlight);
+  transition-duration: 200ms;
 }
 
 .emphasis {
-  @apply text-textmedium font-black underline underline-offset-4;
+  @apply text-accent font-black underline underline-offset-4;
 }

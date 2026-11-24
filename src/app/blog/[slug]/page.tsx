@@ -35,7 +35,7 @@ export default async function BlogPage({ params }: { params: Promise<{ slug: str
 
     return (
         <div className="my-[122px] mx-auto max-w-xl w-11/12 mb-24">
-            <div className="prose prose-invert prose-hr:m-3 font-clean text-sm">
+            <div className="blog-post prose prose-invert prose-hr:m-3 font-clean text-sm">
                 <ReactMarkdown
                     components={{
                         img: ({ src, alt }) => {
@@ -43,6 +43,8 @@ export default async function BlogPage({ params }: { params: Promise<{ slug: str
                             if(currentPage.blogImages[src as keyof typeof currentPage.blogImages]) {
                                 return <Image src={currentPage.blogImages[src as keyof typeof currentPage.blogImages]} alt={alt || ""} width={800} height={400} loading="lazy" />;
                             }
+                            // External Markdown images have no known dimensions at build time.
+                            // eslint-disable-next-line @next/next/no-img-element
                             return <img src={src} alt={alt} />;
                         },
                     }}

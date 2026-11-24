@@ -1,0 +1,70 @@
+.card {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 78px;
+  padding: 12px;
+  border: 1px solid var(--divider);
+  border-radius: 8px;
+  color: var(--foreground);
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.card:hover,
+.card:focus-visible {
+  border-color: var(--accent);
+  color: var(--foreground);
+}
+
+.logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.details {
+  min-width: 0;
+}
+
+.company {
+  color: var(--textlight);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.role {
+  margin-top: 4px;
+  color: var(--foreground);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.dates {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 18px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 539px) {
+  .card {
+    grid-template-columns: 52px minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 4px;
+  }
+
+  .logo {
+    grid-row: span 2;
+  }
+
+  .dates {
+    grid-column: 2;
+    text-align: left;
+    white-space: normal;
+  }
+}

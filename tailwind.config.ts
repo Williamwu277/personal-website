@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import typography from "@tailwindcss/typography";
 
 export default {
   content: [
@@ -12,8 +13,12 @@ export default {
         background: "var(--background)",
         foreground: "var(--foreground)",
         textlight: "var(--textlight)",
-        textmedium: "var(--textmedium)",
         frontpage: "var(--frontpage)",
+        surface: "var(--surface)",
+        hover: "var(--hover)",
+        divider: "var(--divider)",
+        muted: "var(--muted)",
+        accent: "var(--accent)",
       },
       fontFamily: {
         title: ['var(--font-monoton)', 'sans-serif'],
@@ -21,7 +26,5 @@ export default {
       }
     },
   },
-  plugins: [
-    require('@tailwindcss/typography')
-  ],
+  plugins: [typography],
 } satisfies Config;

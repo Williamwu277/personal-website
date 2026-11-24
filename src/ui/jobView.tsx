@@ -1,33 +1,34 @@
 import Image, { StaticImageData } from "next/image";
+import styles from "./jobView.module.css";
 
 export default function JobView({
-  desc,
+  company,
+  role,
   dates,
   src,
   url
 }: {
-  desc: string,
+  company: string,
+  role: string,
   dates: string,
   src: StaticImageData
   url: string
 }) {
 
   return (
-    <a href={url} target="_blank" className="w-full">
-      <div className="grid grid-cols-[85px_2fr_1fr] gap-2 w-full items-center place-items-center bg-slate-900 border-white border-[1px] rounded-lg hover-grow">
-        <Image 
-          className="rounded-tl-lg rounded-bl-lg"
-          src={src}
-          alt="Photo"
-          width={200}
-          height={200}
-          loading="eager"
-        ></Image>
-        <div className="w-full">
-            <p className="font-bold text-sm ml-2">{desc}</p>
-        </div>
-        <p className="text-xs mr-4">{dates}</p>
+    <a href={url} target="_blank" rel="noopener noreferrer" className={`${styles.card} bg-surface hover:bg-hover focus-visible:bg-hover`}>
+      <Image
+        className={styles.logo}
+        src={src}
+        alt=""
+        width={52}
+        height={52}
+      />
+      <div className={styles.details}>
+        <p className={styles.company}>{company}</p>
+        <p className={styles.role}>{role}</p>
       </div>
+      <p className={styles.dates}>{dates}</p>
     </a>
   );
 }

@@ -13,7 +13,8 @@ export const metadata: Metadata = {
 };
 
 type Job = {
-    desc: string;
+    company: string;
+    role: string;
     dates: string;
     src: StaticImageData;
     url: string;
@@ -25,37 +26,41 @@ type Achievement = {
     description: string;
     date: string;
     link: string;
-    importance: "Gold" | "Silver";
 };
 
 const jobData: Job[] = [
     {
-        desc: "Persona Software Engineering Intern",
+        company: "Persona",
+        role: "Software Engineering Intern",
         dates: "Incoming Winter 2027",
         src: personaLogo,
         url: "https://withpersona.com"
     },
     {
-        desc: "Roblox, Software Engineering Intern",
-        dates: "May 2026 - Aug 2026",
+        company: "Roblox",
+        role: "Software Engineering Intern",
+        dates: "May – Aug 2026",
         src: robloxLogo,
         url: "https://about.roblox.com"
     },
     {
-        desc: "LeapAP, Software Developer Co-op",
-        dates: "May 2025 - Aug 2025",
+        company: "LeapAP",
+        role: "Software Developer Co-op",
+        dates: "May – Aug 2025",
         src: leapAPLogo,
         url: "https://www.leapap.com"
     },
     {
-        desc: "WATonomous, Autonomy Developer",
-        dates: "Feb 2025 - Aug 2026",
+        company: "WATonomous",
+        role: "Autonomy Developer",
+        dates: "Feb 2025 – Aug 2026",
         src: watonomousLogo,
         url: "https://www.watonomous.ca"
     },
     {
-        desc: "DMOJ, Contest Organizer",
-        dates: "May 2021 - Feb 2023",
+        company: "DMOJ",
+        role: "Contest Organizer",
+        dates: "May 2021 – Feb 2023",
         src: DMOJLogo,
         url: "https://dmoj.ca"
     }
@@ -69,7 +74,6 @@ const data: Achievement[] = [
             "Received the AWS Certified Cloud Practitioner certification",
         date: "Aug 2025",
         link: "https://www.credly.com/badges/b31fde84-f65d-4057-b00c-3a442a796cc2/public_url",
-        importance: "Silver"
     },
     {
         title: "DeltaHacks",
@@ -78,7 +82,6 @@ const data: Achievement[] = [
             "Our VR game, Layoff Evaders, won 2nd place over 600+ competitors",
         date: "Jan 2025",
         link: "https://devpost.com/software/layoff-evaders",
-        importance: "Gold",
     },
     {
         title: "National Mathematics Scholarship",
@@ -87,7 +90,6 @@ const data: Achievement[] = [
             "One of approximately 10 awarded in the Faculty of Mathematics for excellence in academics and extracurriculars",
         date: "Apr 2024",
         link: "https://uwaterloo.ca/undergraduate-entrance-awards/awards/mathematics-national-scholarships",
-        importance: "Gold",
     },
     {
         title: "President's Scholarship of Distinction",
@@ -96,7 +98,6 @@ const data: Achievement[] = [
             "Awarded to students admitted to the University of Waterloo with an average of 95%+",
         date: "Apr 2024",
         link: "https://uwaterloo.ca/undergraduate-entrance-awards/awards/mathematics-national-scholarships",
-        importance: "Silver",
     },
     {
         title: "Canadian Computing Competition",
@@ -105,7 +106,6 @@ const data: Achievement[] = [
             "Achieved a placement of 111/3947 with a score of 47/75 on CCC Senior 2024",
         date: "Feb 2024",
         link: "https://cemc.uwaterloo.ca/resources/past-contests?grade=All&academic_year=All&contest_category=29",
-        importance: "Silver",
     },
     {
         title: "Codeforces",
@@ -114,7 +114,6 @@ const data: Achievement[] = [
             "Reached a peak rating of 1893 (Expert ranking and top 5%) on Codeforces",
         date: "Aug 2023",
         link: "https://codeforces.com/profile/washed",
-        importance: "Silver",
     },
     {
         title: "CEMC Euclid Math Contest",
@@ -123,7 +122,6 @@ const data: Achievement[] = [
             "Achieved Group V (top 5%) on the honour roll in Grade 11 with a score of 82/100",
         date: "Apr 2023",
         link: "https://cemc.uwaterloo.ca/resources/past-contests?grade=All&academic_year=All&contest_category=24",
-        importance: "Silver",
     },
     {
         title: "YrHacks",
@@ -132,7 +130,6 @@ const data: Achievement[] = [
             "Won 2nd place overall and the Best Web App category over 350 competitors with our facial recognition attendance taker",
         date: "Mar 2023",
         link: "https://devpost.com/software/eyedentify-f9358o",
-        importance: "Gold",
     },
     {
         title: "Canadian Computing Competition",
@@ -141,7 +138,6 @@ const data: Achievement[] = [
             "Achieved a placement of 92/3420 with a score of 48/75 on CCC Senior 2023",
         date: "Feb 2023",
         link: "https://cemc.uwaterloo.ca/resources/past-contests?grade=All&academic_year=All&contest_category=29",
-        importance: "Silver",
     },
     {
         title: "USACO",
@@ -149,7 +145,6 @@ const data: Achievement[] = [
         description: "Reached the highest division of the USA Computing Olympiad",
         date: "Dec 2022",
         link: "https://usaco.org/current/data/dec22_gold_results.html",
-        importance: "Gold",
     },
     {
         title: "YrHacks",
@@ -158,7 +153,6 @@ const data: Achievement[] = [
             "Won the Best API award over 350 participants with a discord chat bot",
         date: "Apr 2022",
         link: "https://devpost.com/software/friend-bot-2vnapw",
-        importance: "Gold",
     },
     {
         title: "Canadian Computing Competition",
@@ -167,7 +161,6 @@ const data: Achievement[] = [
             "Achieved a placement of 75/3262 with a score of 48/75 on CCC Senior 2022",
         date: "Feb 2022",
         link: "https://cemc.uwaterloo.ca/resources/past-contests?grade=All&academic_year=All&contest_category=29",
-        importance: "Silver",
     },
 ];
 
@@ -181,7 +174,8 @@ export default function Timeline() {
                     return (
                         <JobView
                             key={index}
-                            desc={v.desc}
+                            company={v.company}
+                            role={v.role}
                             dates={v.dates}
                             src={v.src}
                             url={v.url}
@@ -191,9 +185,9 @@ export default function Timeline() {
             }
 
             <div className="flex flex-row justify-center w-4/5 gap-3 my-2">
-                <span className="w-2 h-2 bg-white rounded-full" />
-                <span className="w-2 h-2 bg-white rounded-full" />
-                <span className="w-2 h-2 bg-white rounded-full" />
+                <span className="w-2 h-2 bg-divider rounded-full" />
+                <span className="w-2 h-2 bg-divider rounded-full" />
+                <span className="w-2 h-2 bg-divider rounded-full" />
             </div>
 
             {
@@ -206,7 +200,6 @@ export default function Timeline() {
                             description={v.description}
                             date={v.date}
                             link={v.link}
-                            importance={v.importance}
                         />
                     )
                 })

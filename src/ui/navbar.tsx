@@ -14,19 +14,22 @@ export default function Navbar() {
 
   useEffect(() => {
     if(pathname === "/"){
-        setTimeout(() => toggleDisableNav(false), 4000);
+        const timeout = setTimeout(() => toggleDisableNav(false), 4000);
+        return () => clearTimeout(timeout);
     }else{
         toggleDisableNav(false);
     }
-  }, []);
+  }, [pathname, toggleDisableNav]);
 
   return (
-    <div className={`z-20 flex justify-center fixed top-0 left-0 w-full font-clean ${pathname === "/" ? "" : "bg-background border-b-[1px] border-slate-400"}`}>
-      <div className={`hover-grow flex w-fit py-3 px-6 border-white border-[1px] rounded-3xl my-5 gap-4 sm:gap-6 flex-wrap items-center justify-center text-sm
+    <div className={`z-20 flex justify-center fixed top-0 left-0 w-full font-clean ${pathname === "/" ? "" : "bg-background border-b-[1px] border-divider"}`}>
+      <div className={`hover-grow navbar-pill flex w-fit py-3 px-6 border-[1px] rounded-3xl my-5 gap-4 sm:gap-6 flex-wrap items-center justify-center text-sm
         ${disableNav ? " opacity-50 pointer-events-none " : ""}`
       }>
         <Link
           href="/"
+          aria-label="Home"
+          className="navbar-link rounded-full"
           onClick={() => {
             if (pathname !== "/") {
               toggleDisableNav(true);
@@ -50,7 +53,8 @@ export default function Navbar() {
                     setTimeout(() => toggleDisableNav(false), 4000);
                   }
                 }}
-                className={"hover-grow"}
+                aria-current={pathname.startsWith(`/${v.toLowerCase()}`) ? "page" : undefined}
+                className={`hover-grow navbar-link rounded ${pathname.startsWith(`/${v.toLowerCase()}`) ? "underline underline-offset-4 decoration-current" : ""}`}
                 href={`/${v.toLowerCase()}`}>{v}</Link>
             );
           })

@@ -1,0 +1,10 @@
+.card {
+  /* Blend the existing navy surfaces to approximately #14233A. */
+  background-color: color-mix(in srgb, var(--background) 40%, var(--surface));
+  border-color: color-mix(in srgb, var(--textlight) 38%, transparent);
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: color-mix(in srgb, var(--textlight) 60%, transparent);
+}

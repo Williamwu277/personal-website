@@ -1,0 +1,50 @@
+.signature {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 18rem;
+  color: var(--textlight);
+}
+
+.letter {
+  min-width: 0;
+  overflow: visible;
+}
+
+.space {
+  flex: 0 0 2.5rem;
+}
+
+.stroke {
+  /* No default SVG fill: it exposed the letter outlines before drawing. */
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  shape-rendering: geometricPrecision;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  animation: write 2.5s ease-in-out 2.5s both;
+}
+
+@keyframes write {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  1% { opacity: 1; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@media (min-width: 768px) {
+  .signature {
+    max-width: 24rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stroke {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}

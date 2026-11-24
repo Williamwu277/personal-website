@@ -33,13 +33,9 @@ export default function Providers({
         setToggleAnimation(!toggleAnimation);
     }
 
-    function toggleDisableNav(state : boolean){
-        setDisableNav(state);
-    }
-
     return (
         <>
-            <PageContext.Provider value={{toggleAnimation, toggleHandler, disableNav, toggleDisableNav}}>
+            <PageContext.Provider value={{toggleAnimation, toggleHandler, disableNav, toggleDisableNav: setDisableNav}}>
                 <Navbar />
                 {
                     toggleAnimation && pathname !== "/" ? 

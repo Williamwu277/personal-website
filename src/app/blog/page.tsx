@@ -12,6 +12,7 @@ export default function Blog() {
     const pages: Array<{
         url: string,
         title: string,
+        description: string,
         date: string,
         image: StaticImageData
     }> = index;
@@ -24,12 +25,13 @@ export default function Blog() {
                         key={index}
                         url={page.url}
                         title={page.title}
+                        description={page.description}
                         date={page.date}
                         image={page.image}
                     />
                 ))
             }
-            <div className="flex justify-center items-center max-w-xl w-full p-5 border-[1pt] border-slate-400 border-dashed font-clean">
+            <div className="flex justify-center items-center max-w-xl w-full p-5 border-[1pt] border-divider border-dashed text-muted font-clean">
                 <p>More coming soon!</p>
             </div>
         </div>
