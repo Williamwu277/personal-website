@@ -14,7 +14,7 @@ export default function Emphasis({ children, href, currentTab, image }: Emphasis
                 <Image
                     className="w-5 inline-block rounded-md mr-1"
                     src={image}
-                    alt="Logo"
+                    alt=""
                     width={200}
                     height={200}
                     loading="eager"
@@ -25,7 +25,7 @@ export default function Emphasis({ children, href, currentTab, image }: Emphasis
     );
 
     if (!href) {
-        return <span className="emphasis">{content}</span>;
+        return <span className="inline-block emphasis">{content}</span>;
     }
 
     return (

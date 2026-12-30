@@ -8,7 +8,7 @@ import DMOJLogo from "../../assets/logos/DMOJLogo.jpg";
 import watonomousLogo from "../../assets/logos/watonomousLogo.jpg";
 import waterlooLogo from "../../assets/logos/waterlooLogo.jpg";
 import personaLogo from "../../assets/logos/personaLogo.jpg";
-import grandmasterTft from "../../assets/tftGrandmaster.png";
+import challengerTft from "../../assets/tftChallenger.png";
 
 export const metadata: Metadata = {
     title: "About Me"
@@ -48,7 +48,7 @@ export default function About() {
                 <h2 className="text-base font-medium mt-5 mb-3">Side questing:</h2>
                 <ul className="list-disc w-11/12 text-sm mb-2 ml-8 space-y-1">
                     <li>
-                        Teamfight Tactics, where I peaked <Emphasis image={grandmasterTft} currentTab>Grandmaster 796 LP</Emphasis>, or rank 420 (top 0.06%), in North America during Set 16
+                        Teamfight Tactics, where I peaked <Emphasis image={challengerTft}>Challenger</Emphasis>, or top&nbsp;250 (top&nbsp;0.05%), in North America during Set&nbsp;18
                     </li>
                 </ul>
             </div>

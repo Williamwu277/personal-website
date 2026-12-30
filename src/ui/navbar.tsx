@@ -9,21 +9,16 @@ import { useRouter, usePathname } from "next/navigation";
 export default function Navbar() {
   const router = useRouter();
   const pathname = usePathname();
-  const { toggleHandler, disableNav, toggleDisableNav } = useContext(PageContext);
+  const { toggleAnimation, toggleHandler, disableNav, toggleDisableNav } = useContext(PageContext);
   const sections = ["About", "Projects", "Timeline", "Blog"];
 
   useEffect(() => {
-    if(pathname === "/"){
-        const timeout = setTimeout(() => toggleDisableNav(false), 4000);
-        return () => clearTimeout(timeout);
-    }else{
-        toggleDisableNav(false);
-    }
+    if (pathname !== "/") toggleDisableNav(false);
   }, [pathname, toggleDisableNav]);
 
   return (
     <div className={`z-20 flex justify-center fixed top-0 left-0 w-full font-clean ${pathname === "/" ? "" : "bg-background border-b-[1px] border-divider"}`}>
-      <div className={`hover-grow navbar-pill flex w-fit py-3 px-6 border-[1px] rounded-3xl my-5 gap-4 sm:gap-6 flex-wrap items-center justify-center text-sm
+      <div inert={disableNav} className={`hover-grow navbar-pill flex w-fit py-3 px-6 border-[1px] rounded-3xl my-5 gap-4 sm:gap-6 flex-wrap items-center justify-center text-sm
         ${disableNav ? " opacity-50 pointer-events-none " : ""}`
       }>
         <Link
@@ -31,10 +26,7 @@ export default function Navbar() {
           aria-label="Home"
           className="navbar-link rounded-full"
           onClick={() => {
-            if (pathname !== "/") {
-              toggleDisableNav(true);
-              setTimeout(() => toggleDisableNav(false), 4000);
-            }
+            if (pathname !== "/" && toggleAnimation) toggleHandler();
           }}
         >
           <Power className="hover-grow" />
@@ -50,7 +42,6 @@ export default function Navbar() {
                     toggleHandler();
                     toggleDisableNav(true);
                     setTimeout(() => router.push(`/${v.toLowerCase()}`), 3000);
-                    setTimeout(() => toggleDisableNav(false), 4000);
                   }
                 }}
                 aria-current={pathname.startsWith(`/${v.toLowerCase()}`) ? "page" : undefined}

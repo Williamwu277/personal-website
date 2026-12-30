@@ -15,7 +15,7 @@ type PageContextType = {
 export const PageContext = createContext<PageContextType>({
     toggleAnimation: false, 
     toggleHandler: () => {},
-    disableNav: true,
+    disableNav: false,
     toggleDisableNav: () => {},
 });
 
@@ -26,7 +26,7 @@ export default function Providers({
 }>) {
     
     const [ toggleAnimation, setToggleAnimation ] = useState(false);
-    const [ disableNav, setDisableNav ] = useState(true);
+    const [ disableNav, setDisableNav ] = useState(false);
     const pathname = usePathname();
 
     function toggleHandler() {
